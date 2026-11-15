@@ -14,7 +14,6 @@ app.use(cors({
     credentials: true
 }));
 
-
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
