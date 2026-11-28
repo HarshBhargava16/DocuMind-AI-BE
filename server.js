@@ -7,6 +7,7 @@ const rateLimit = require("express-rate-limit");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const { userAuthRouter } = require("./routes/userAuth");
+const { workspaceRouter } = require("./routes/workspace");
 
 const app = express();
 app.use(helmet());
@@ -29,6 +30,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.use("/api/v1/auth/user",userAuthRouter)
+app.use("/api/v1/workspace",workspaceRouter)
 
 const PORT = process.env.PORT || 5000;
 
